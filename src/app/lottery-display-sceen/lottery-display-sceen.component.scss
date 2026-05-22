@@ -1,0 +1,125 @@
+img.big_ticket_class {
+  line-height: 37px;
+  bottom: -6px;
+  position: absolute;
+}
+
+.side-section {
+  position: absolute;
+  right: 2px;
+  top: 0px;
+  margin-right: -2px;
+  width: 17%;
+  height: 100%;
+  display: none;
+}
+
+.num {
+  left: 38.20% !important;
+  margin-bottom: 8px;
+  width: 39px;
+  line-height: 39px;
+}
+
+.new-pr {
+  color: #000;
+  font-size: 39px;
+  font-weight: bold;
+  line-height: 31px;
+  position: absolute;
+  height: 40px;
+  width: 40px;
+  z-index: 1;
+}
+
+.good {
+  /*float:right;*/
+  text-align: center;
+  margin: 6px;
+  margin-right: 24px;
+}
+
+.gl {
+  color: #fff;
+  float: left;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 32px;
+  text-align: center;
+  width: 92.7%;
+  margin-left: 7px;
+  /*font-family: 'Lobster Two', cursive;*/
+}
+
+.bottom img {
+  width: 6.6% !important;
+}
+
+#my-div-slider {
+  display: none;
+}
+
+.gt {
+  font-size: 10px;
+  color: #fff;
+  text-align: center;
+  line-height: 14px;
+
+  margin-top: 0px;
+  width: 100%;
+}
+
+.bottom {
+  background-color: #000000;
+  float: left;
+  width: 100%;
+  margin-left: 0px;
+  margin-top: -5px;
+}
+
+#ampalogo {
+  width: 2.6%;
+  height: 0%;
+  border: 1px solid;
+  float: left;
+}
+
+
+
+
+
+
+
+
+
+
+.lb .md-1 {
+  width: 14.28%;
+  float: left;
+}
+
+.lb-dummy .md-1 {
+  width: 25.62% !important;
+}
+
+.lottery-boxes {
+  padding: 0;
+  margin: 0;
+}
+
+.lottery-boxes .ticket {
+  height: 25vh;
+  width: 100%;
+}
+
+.lottery-boxes>div {
+  text-align: center;
+}
+
+.lottery-boxes div img {
+  max-width: 100%;
+  height: -webkit-fill-available;
+  width: -webkit-fill-available;
+  height: 100%;
+  width: 100%
+}

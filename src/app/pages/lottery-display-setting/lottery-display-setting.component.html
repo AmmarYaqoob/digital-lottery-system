@@ -1,0 +1,87 @@
+<ngx-ui-loader></ngx-ui-loader>
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <!-- <h1 class="m-0">{{userId ? 'Edit User' : 'Add User' }}</h1> -->
+      </div>
+      <!-- <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/users">Users</a></li>
+          <li class="breadcrumb-item active">{{userId ? 'Edit Users' : 'Add New Users' }}</li>
+        </ol>
+      </div> -->
+    </div>
+  </div>
+</div>
+<section class="content">
+  <div class="container-fluid">
+    <div class="card card-primary">
+      <form name="form" (ngSubmit)="Submit()">
+        <div class="card-body">
+          <div class='row'>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label>Size of Box Number</label>
+                <select [(ngModel)]="model.fontandsize_boxnumber" name='fontandsize_boxnumber'
+                  class="form-select">
+                  <Option value="-1">Select</Option>
+                  <Option value="12px">Size 24</Option>
+                  <Option value="14px">Size 26</Option>
+                  <Option value="16px">Size 28</Option>
+                  <Option value="18px">Size 30</Option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label>Background color of Box Number</label>
+                <input type="color" onchange="clickColor(0, -1, -1, 5)" [value]="model.background_boxnumber" [(ngModel)]="model.background_boxnumber" name='background_boxnumber'>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label>Font of Price Tag</label>
+                <select [(ngModel)]="model.font_pricetag" name='font_pricetag'
+                  class="form-select">
+                  <Option value="-1">Select</Option>
+                  <Option value="10px">Font 10</Option>
+                  <Option value="11px">Font 11</Option>
+                  <Option value="12px">Font 12</Option>
+                  <Option value="13px">Font 13</Option>
+                  <Option value="14px">Font 14</Option>
+                  <Option value="15px">Font 15</Option>
+                  <Option value="16px">Font 16</Option>
+                  <Option value="17px">Font 17</Option>
+                  <Option value="18px">Font 18</Option>
+                  <Option value="19px">Font 19</Option>
+                  <Option value="20px">Font 20</Option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label>Background color of Price Tag</label>
+                <input type="color" onchange="clickColor(0, -1, -1, 5)" [value]="model.background_pricetag" [(ngModel)]="model.background_pricetag" name='background_pricetag'>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label>Background color of Screen</label>
+                <input type="color" onchange="clickColor(0, -1, -1, 5)" [value]="model.background_screen" [(ngModel)]="model.background_screen" name='background_screen'>
+              </div>
+            </div>
+            <div class='col-md-12'>
+              <div class='row'>
+                <div class='col-md-4'></div>
+                <div class='col-md-4'>
+                  <button type="submit" class="btn btn-block btn-primary">Save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

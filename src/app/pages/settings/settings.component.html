@@ -1,0 +1,35 @@
+<ngx-ui-loader></ngx-ui-loader>
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">Settings</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active">Settings</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="content">
+  <div class="container-fluid">
+    <div class='card'>
+      <div class='card-body'>
+        <button routerLink="/addsetting_master" class='btn btn-primary btn-inside-devex-table'>Add CSS Setting</button>
+        <dx-data-grid [dataSource]="cssSettings" keyExpr="id">
+          <dxo-paging [enabled]="true"></dxo-paging>
+          <dxo-editing [allowUpdating]="true" [allowDeleting]="true" [useIcons]="true"></dxo-editing>
+          <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true"></dxo-search-panel>
+          <dxi-column dataField="id" caption="Sr. No." alignment="left" [width]="100"></dxi-column>
+          <dxi-column dataField="setting_name" caption="Setting Name"></dxi-column>
+          <dxi-column type="buttons" [width]="110" caption="Action">
+            <dxi-button name="edit" [onClick]="clicked"></dxi-button>
+          </dxi-column>
+        </dx-data-grid>
+      </div>
+    </div>
+  </div>
+</section>

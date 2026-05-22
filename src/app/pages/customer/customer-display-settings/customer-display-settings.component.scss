@@ -1,0 +1,215 @@
+.box-wrapper {
+  margin-bottom: 10px;
+  border: 1px solid #dee2e6;
+  height: 160px;
+}
+
+.row>* {
+  padding-right: 5px;
+  padding-left: 5px;
+}
+
+.border-box {
+  text-align: center;
+  position: absolute;
+  bottom: 0px;
+}
+
+.box-wrapper .btn {
+  font-size: 12px;
+}
+
+#box img {
+  width: 100%;
+  height: 75px;
+}
+
+.border-box input[type="text"] {
+  width: 100%;
+}
+
+#box {
+  position: relative;
+
+}
+
+.ribbon {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  height: 75px;
+}
+
+.ribbon span {
+  font-size: 14px;
+  font-weight: bold;
+  color: #FFF;
+  text-transform: uppercase;
+  font-family: "Cera Pro";
+  text-align: center;
+  line-height: 20px;
+  transform: rotate(-45deg);
+  -webkit-transform: rotate(-45deg);
+  width: 100px;
+  display: block;
+  background: #0044FF;
+  background: #0044FF;
+  box-shadow: 0 3px 10px -5px black;
+  position: absolute;
+  top: 7px;
+  left: -33px;
+}
+
+.ribbon span::before {
+  content: "";
+  position: absolute;
+  left: 0px;
+  top: 100%;
+  z-index: -1;
+  border-left: 3px solid #0044FF;
+  border-right: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid #0044FF;
+}
+
+.ribbon span::after {
+  content: "";
+  position: absolute;
+  right: 0px;
+  top: 100%;
+  z-index: -1;
+  border-left: 3px solid transparent;
+  border-right: 3px solid #0044FF;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid #0044FF;
+}
+
+.border-box .index {
+  width: 20px;
+  height: 20px;
+  background-color: #343a40;
+  position: absolute;
+  top: -30px;
+  z-index: 1;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+  right: 40%;
+}
+
+.lottery-display {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  z-index: 1312312;
+  width: 100%;
+  height: 100%;
+  background: #f4f6f9;
+}
+
+img.big_ticket_class {
+  line-height: 37px;
+  bottom: -6px;
+  position: absolute;
+}
+
+.side-section {
+  position: absolute;
+  right: 2px;
+  top: 0px;
+  margin-right: -2px;
+  width: 17%;
+  height: 100%;
+  display: none;
+}
+
+.num {
+  left: 38.20% !important;
+  margin-bottom: 8px;
+  width: 39px;
+  line-height: 39px;
+}
+
+.new-pr {
+  color: #000;
+  font-size: 39px;
+  font-weight: bold;
+  line-height: 31px;
+  position: absolute;
+  height: 40px;
+  width: 40px;
+  z-index: 1;
+}
+
+.good {
+  text-align: center;
+  margin: 6px;
+  margin-right: 24px;
+}
+
+.gl {
+  color: #fff;
+  float: left;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 32px;
+  text-align: center;
+  width: 92.7%;
+  margin-left: 7px;
+}
+
+.bottom img {
+  width: 6.6% !important;
+}
+
+#my-div-slider {
+  display: none;
+}
+
+.gt {
+  font-size: 10px;
+  color: #fff;
+  text-align: center;
+  line-height: 14px;
+
+  margin-top: 0px;
+  width: 100%;
+}
+
+.bottom {
+  background-color: #000000;
+  float: left;
+  width: 100%;
+  margin-left: 0px;
+  margin-top: -5px;
+}
+
+#ampalogo {
+  width: 2.6%;
+  height: 0%;
+  border: 1px solid;
+  float: left;
+}
+
+.lb .md-1 {
+  width: 14.28%;
+  width: 8.33%;
+  float: left;
+}
+
+.lb-dummy .md-1 {
+  width: 25.62% !important;
+}
+
+.lottery-boxes .ticket {
+  height: 16.5vh;
+  width: 100%;
+}
+
+.lottery-boxes div img {
+  max-width: 100%;
+  height: -webkit-fill-available;
+  width: -webkit-fill-available;
+  height: 100%;
+  width: 100%
+}

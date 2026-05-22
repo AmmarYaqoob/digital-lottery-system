@@ -1,0 +1,62 @@
+<ngx-ui-loader></ngx-ui-loader>
+<section class="content">
+  <div style='overflow: hidden;'>
+    <div class='lottery-display' [ngClass]="{'portrait': storeData.screen_orientation == 2}"
+      [style.background]='settings.background_screen' style='padding: 0;'>
+      <div class='lb'>
+        <div *ngIf="boxLimit.length <= 0">
+          No Tikets found
+        </div>
+        <div *ngIf="boxLimit.length > 0">
+          <div>
+            <div>
+              <div class="lottery-wrapper">
+                <div class="lottery-container" id="lottery-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="strip" *ngIf='storeData.is_advertisement == 1'>
+      <div *ngIf='!isDualScreenForSecondPage'>
+        <div
+          *ngIf="(storeData.img_url.includes('m4v') || storeData.img_url.includes('avi') || storeData.img_url.includes('mpg') || storeData.img_url.includes('mp4') || storeData.img_url.includes('webm') || storeData.img_url.includes('ogg'));then content else other_content">
+          here is ignored</div>
+        <ng-template #content>
+          <video style='width: 100%;height: 13vh;' autoplay loop muted>
+            <source [src]='storeData.img_url' type="video/m4v">
+            <source [src]='storeData.img_url' type="video/avi">
+            <source [src]='storeData.img_url' type="video/mpg">
+            <source [src]='storeData.img_url' type="video/mp4">
+            <source [src]='storeData.img_url' type="video/webm">
+            <source [src]='storeData.img_url' type="video/ogg">
+            Your browser does not support the video tag.
+          </video>
+        </ng-template>
+        <ng-template #other_content>
+          <img [src]='storeData.img_url' alt='No sdfsdfsdf image found' style='width: 100%' />
+        </ng-template>
+      </div>
+      <div *ngIf='isDualScreenForSecondPage'>
+        <div
+          *ngIf="(storeData.img_url2.includes('m4v') || storeData.img_url2.includes('avi') || storeData.img_url2.includes('mpg') || storeData.img_url2.includes('mp4') || storeData.img_url2.includes('webm') || storeData.img_url2.includes('ogg'));then content else other_content">
+          here is ignored</div>
+        <ng-template #content>
+          <video style='width: 100%;height: 13vh;' autoplay loop muted>
+            <source [src]='storeData.img_url2' type="video/m4v">
+            <source [src]='storeData.img_url2' type="video/avi">
+            <source [src]='storeData.img_url2' type="video/mpg">
+            <source [src]='storeData.img_url2' type="video/mp4">
+            <source [src]='storeData.img_url2' type="video/webm">
+            <source [src]='storeData.img_url2' type="video/ogg">
+            Your browser does not support the video tag.
+          </video>
+        </ng-template>
+        <ng-template #other_content>
+          <img [src]='storeData.img_url2' alt='No image found' style='width: 100%' />
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</section>

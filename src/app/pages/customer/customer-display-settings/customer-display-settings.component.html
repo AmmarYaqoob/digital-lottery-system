@@ -1,0 +1,48 @@
+<ngx-ui-loader></ngx-ui-loader>
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">Display Only</h1>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="content">
+  <div class="container-fluid">
+    <div>
+      <div class="row mb-10">
+        <div class='col-md-2'>
+          <button type="button" class="btn btn-block btn-primary" (click)='Update()'
+            [disabled]='disabled'>Update</button>
+        </div>
+        <div class='col-md-4'>
+          <a class="btn btn-block btn-primary" (click)="CustomerDisplay(1)">Customer Lottery Display {{lotteryPageUrl2 ? 'Screen 1' : ''}}</a>
+        </div>
+        <div class='col-md-4'>
+          <a class="btn btn-block btn-primary" (click)="CustomerDisplay(2)" *ngIf='lotteryPageUrl2'>Customer Lottery Display Screen 2</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-1 box-wrapper" id="box" *ngFor="let box of boxLimit let i = index">
+          <div class=' ribbon'>
+            <span *ngIf='box.isMapped'>${{box?.display_price}}</span>
+            <span *ngIf='!box.isMapped'>$0</span>
+            <img *ngIf='box.isMapped' [src]='box?.img_url'>
+            <img *ngIf='!box.isMapped' src='../../../../assets/img/default.jpg'>
+            <img src='../../assets/img/default.jpg'>
+          </div>
+          <div class='border-box'>
+            <input type="text" (keyup)='Edit(box,false)' [(ngModel)]="box.gameNumber" #gameNumber="ngModel"
+              name="gameNumber">
+            <!-- <input type="checkbox" [(ngModel)]="box.is_big_lottery" (change)='Edit(box, false)'>Big Lottery
+            <br/> -->
+            <input type="checkbox" [(ngModel)]="box.is_new" (change)='Edit(box, box.is_new)'>Is New
+            <div class='index'>{{i+1}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

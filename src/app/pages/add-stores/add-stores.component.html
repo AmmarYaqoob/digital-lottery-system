@@ -1,0 +1,395 @@
+<ngx-ui-loader></ngx-ui-loader>
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">{{storeId ? 'Edit Store' : 'Add Stores' }}</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/stores">Stores</a></li>
+          <li class="breadcrumb-item active">{{storeId ? 'Edit Stores' : 'Add New Stores' }}</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="content">
+  <div class="container-fluid">
+    <div class="card card-primary">
+      <form name="form" (ngSubmit)="Submit(f)" #f="ngForm">
+        <div class="card-body">
+          <div class='row'>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Store Agent</label>
+                <!-- <select class="form-select" name="store_agent" placeholder="Store Agent" autocomplete="off"
+                  [(ngModel)]="model.store_agent" #store_agent="ngModel">
+                  <option *ngFor='let storeAgent of storeAgents' [value]='storeAgent.id'>{{storeAgent.name}}</option>
+                </select> -->
+                <input type="text" class="form-control" name="store_agent" placeholder="Store Agent" autocomplete="off"
+                  [(ngModel)]="model.store_agent" #store_agent="ngModel" />
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Store Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="store_name" placeholder="Store Name" autocomplete="off"
+                  [(ngModel)]="model.store_name" #store_name="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && store_name.invalid }" required>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Contact <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="contact" placeholder="Contact" autocomplete="off"
+                  [(ngModel)]="model.contact" #contact="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && contact.invalid }" required>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Address <span class="text-danger">*</span></label>
+                <textarea class="form-control" name="address" placeholder="address" autocomplete="off"
+                  [(ngModel)]="model.address" #address="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && address.invalid }" required></textarea>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Country <span class="text-danger">*</span></label>
+                <select class="form-select" name="country" [(ngModel)]="model.country" #country="ngModel">
+                  <option value='us'>United States</option>
+                </select>
+                <!-- <input type="text" class="form-control" name="country" placeholder="Country" autocomplete="off"
+                  [(ngModel)]="model.country" #country="ngModel" /> -->
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Zipcode <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="zipcode" placeholder="Zipcode" autocomplete="off"
+                  [(ngModel)]="model.zipcode_id" #zipcode="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && zipcode.invalid }">
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <select class="form-select" name="state" autocomplete="off" [(ngModel)]="model.state"
+                  #state="ngModel" [ngClass]="{ 'textbox-danger': f.submitted && state.invalid }" required>
+                  <option *ngFor='let o of stateList' [value]='o.value'>{{o.name}}
+                  </option>
+                </select>
+                <!-- <input type="text" class="form-control" name="state" placeholder="State" autocomplete="off"
+                  [(ngModel)]="model.state" #state="ngModel"> -->
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">County</label>
+                <input type="text" class="form-control" name="county" placeholder="County" autocomplete="off"
+                  [(ngModel)]="model.county" #county="ngModel">
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">City</label>
+                <input type="text" class="form-control" name="city" placeholder="City" autocomplete="off"
+                  [(ngModel)]="model.city" #city="ngModel">
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Email <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" name="email" placeholder="Email" autocomplete="off"
+                  [(ngModel)]="model.email" #email="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && email.invalid }">
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Lottery Result Include?</label>
+                <select class="form-select" name="lotteryResult" placeholder="Include Lottery Results?"
+                  autocomplete="off" [(ngModel)]="model.lottery_result" #lottery_result="ngModel">
+                  <option *ngFor='let status of lotteryresults' [value]='status.value'>{{status.text}}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <!-- <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Ticket Start No</label>
+                <input type="text" class="form-control" name="ticketStartNo" placeholder="Ticket Start No"
+                  autocomplete="off" [(ngModel)]="model.ticketStartNo" #ticketStartNo="ngModel">
+              </div>
+            </div> -->
+            <!-- <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Ticket End No</label>
+                <input type="text" class="form-control" name="ticketEndNo" placeholder="Ticket End No"
+                  autocomplete="off" [(ngModel)]="model.ticketEndNo" #ticketEndNo="ngModel">
+              </div>
+            </div> -->
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Lottery Order</label>
+                <select class="form-select" name="lotteryOrder" placeholder="Lottery Order" autocomplete="off"
+                  [(ngModel)]="model.lottery_order" #lottery_order="ngModel">
+                  <option *ngFor='let order of lotteryorders' [value]='order.value'>{{order.text}}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Want to Include Daily Paper?</label>
+                <select class="form-select" name="dailyPaper" placeholder="Want to Include Daily Paper?"
+                  autocomplete="off" [(ngModel)]="model.include_daily_paper" #include_daily_paper="ngModel">
+                  <option *ngFor='let work of displaypaperworks' [value]='work.value'>{{work.text}}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Is Display with Scanning?</label>
+                <select class="form-select" name="dailyScanning" placeholder="Is Display with Scanning?"
+                  autocomplete="off" [(ngModel)]="model.is_display_with_scanning" #is_display_with_scanning="ngModel">
+                  <option *ngFor='let work of displayscanning' [value]='work.value'>{{work.text}}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Screen Orientation</label>
+                <select class="form-select" name="orientation" placeholder="Sceen Orientation" autocomplete="off"
+                  [(ngModel)]="model.screen_orientation" #screen_orientation="ngModel">
+                  <option *ngFor='let o of screenorientations' [value]='o.value'>{{o.text}}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Sceen Orientation Type</label>
+                <select class="form-select" name="orientationType" placeholder="Sceen Orientation Type"
+                  autocomplete="off" [(ngModel)]="model.screen_orientation_type" #screen_orientation_type="ngModel"
+                  (change)='SetCssDetails(screen_orientation_type.value)'>
+                  <option *ngFor='let o of screenorientationstype' [value]='o.value'>{{o.text}}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Is Dual Screen</label>
+                <select class="form-select" name="is_dual" placeholder="Dual Screen" autocomplete="off"
+                  [(ngModel)]="model.is_dual" #is_dual="ngModel">
+                  <option *ngFor='let o of dualScreen' [value]='o.value'>{{o.text}}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Box Limit : <span>{{model.box_limit}}</span></label>
+                <select class="form-select" name="boxLimit" *ngIf='model.is_dual == 1' [(ngModel)]="model.box_limit" #box_limit="ngModel">
+                  <option value='2'>1 - 1</option>
+                  <option value='22'>11 - 11</option>
+                  <option value='28'>14 - 14</option>
+                  <option value='24'>12 - 12</option>
+                  <option value='32'>16 - 16</option>
+                  <option value='36'>18 - 18</option>
+                  <option value='40'>20 - 20</option>
+                  <option value='48'>24 - 24</option>
+                  <option value='56'>28 - 28</option>
+                  <option value='60'>30 - 30</option>
+                  <option value='64'>32 - 32</option>
+                  <option value='72'>36 - 36</option>
+                  <option value='80'>40 - 40</option>
+                  <option value='90'>45 - 45</option>
+                  <option value='96'>48 - 48</option>
+                  <option value='100'>50 - 50</option>
+                  <option value='104'>52 - 52</option>
+                  <option value='108'>54 - 54</option>
+                  <option value='112'>56 - 56</option>
+                  <option value='110'>55 - 55</option>
+                  <!-- <option value='112'>56 - 56</option> -->
+                  <option value='120'>60 - 60</option>
+                  <option value='132'>66 - 66</option>
+                  <option value='140'>70 - 70</option>
+                  <option value='144'>72 - 72</option>
+                  <option value='154'>77 - 77</option>
+                  <option value='160'>80 - 80</option>
+                  <option value='176'>88 - 88</option>
+                  <option value='182'>91 - 91</option>
+                  <option value='196'>98 - 98</option>
+                </select>
+                <select class="form-select" name="boxLimit" *ngIf='model.is_dual == 0' [(ngModel)]="model.box_limit" #box_limit="ngModel">
+                  <option value='1'>1</option>
+                  <option value='11'>11</option>
+                  <option value='12'>12</option>
+                  <option value='14'>14</option>
+                  <option value='16'>16</option>
+                  <option value='18'>18</option>
+                  <option value='20'>20</option>
+                  <option value='24'>24</option>
+                  <option value='28'>28</option>
+                  <option value='30'>30</option>
+                  <option value='32'>32</option>
+                  <option value='36'>36</option>
+                  <option value='40'>40</option>
+                  <!-- This field is removed by Burhan -->
+                  <!-- <option value='44'>44</option> -->
+                  <!-- This field is removed by Burhan -->
+                  <option value='45'>45</option>
+                  <option value='48'>48</option>
+                  <option value='50'>50</option>
+                  <option value='52'>52</option>
+                  <option value='54'>54</option>
+                  <option value='55'>55</option>
+                  <option value='56'>56</option>
+                  <option value='60'>60</option>
+                  <option value='66'>66</option>
+                  <option value='70'>70</option>
+                  <option value='72'>72</option>
+                  <option value='77'>77</option>
+                  <option value='80'>80</option>
+                  <option value='88'>88</option>
+                  <option value='91'>91</option>
+                  <option value='98'>98</option>
+                </select>
+              </div>
+            </div>
+
+
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Is Advertisement</label>
+                <select class="form-select" name="is_advertisement" autocomplete="off"
+                  [(ngModel)]="model.is_advertisement" #is_advertisement="ngModel">
+                  <option *ngFor='let o of advertisement' [value]='o.value'>{{o.text}}</option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6' *ngIf='model.is_advertisement == 1'>
+              <div class="form-group">
+                <label>Advertisement position</label>
+                <select class="form-select" name="advertisementPositionValue" [(ngModel)]="model.advertisementPositionValue" #advertisementPositionValue="ngModel">
+                  <option *ngFor='let o of advertisementPosition' [value]='o.value'>{{o.text}}</option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6' *ngIf='model.is_advertisement == 1'>
+              <div class="form-group">
+                <label>Upload Advertisement <span class="text-danger">*</span></label>
+                <input type="file" (change)="selectFile($event, 'first')" class="form-control" name="img_url" autocomplete="off" [(ngModel)]="model.img_url" #img_url>
+              </div>
+            </div>
+            <div class='col-md-6' *ngIf='model.is_advertisement == 1 && model.is_dual == 1'>
+              <div class="form-group">
+                <label>Upload Advertisement For Second Screen <span class="text-danger">*</span></label>
+                <input type="file" (change)="selectFile($event, 'second')" class="form-control" name="img_url2" autocomplete="off" [(ngModel)]="model.img_url2" #img_url2>
+              </div>
+            </div>
+
+            <!-- HARDWARE DETAILS STARTED -->
+
+            <div *ngIf="storeId>0">
+              <div class="col-sm-6 m-10">
+                <h2><u>Hardware Details</u></h2>
+              </div>
+              <div class='col-md-6'>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">System No</label>
+                  <input type="text" class="form-control" name="system_no" placeholder="For e.g. MG-123123"
+                    autocomplete="off" [(ngModel)]="model.system_no" #system_no="ngModel">
+                </div>
+              </div>
+              <div class='col-md-6'>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">System Physical Location</label>
+                  <input type="text" class="form-control" name="system_location"
+                    placeholder="For e.g. Store main counter after entrance" autocomplete="off"
+                    [(ngModel)]="model.system_location" #system_location="ngModel">
+                </div>
+              </div>
+              <div class='col-md-6'>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">System Hardware Price</label>
+                  <input type="text" class="form-control" name="system_price" placeholder="For e.g. $400"
+                    autocomplete="off" [(ngModel)]="model.system_price" #system_price="ngModel">
+                </div>
+              </div>
+              <div class='col-md-6'>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">System Hardware Purchase Source</label>
+                  <input type="text" class="form-control" name="system_purchase_source"
+                    placeholder="For e.g. Amazon,Ebay,Wallmart" autocomplete="off"
+                    [(ngModel)]="model.system_purchase_source" #system_purchase_source="ngModel">
+                </div>
+              </div>
+              <div class='col-md-6'>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">System Purchase Code</label>
+                  <input type="text" class="form-control" name="system_purchase_code" placeholder="For e.g. AM12312312"
+                    autocomplete="off" [(ngModel)]="model.system_purchase_code" #system_purchase_code="ngModel">
+                </div>
+              </div>
+              <div class='col-md-6'>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">System Purchase Date</label>
+                  <input type="date" class="form-control" name="system_purchase_date" placeholder="mm/dd/yyyy"
+                    autocomplete="off" [(ngModel)]="model.system_purchase_date" #system_purchase_date="ngModel">
+                </div>
+              </div>
+              <div class='col-md-6'>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">System Warranty Start Date</label>
+                  <input type="date" class="form-control" name="system_warranty_start_date" placeholder="mm/dd/yyyy"
+                    autocomplete="off" [(ngModel)]="model.system_warranty_start_date"
+                    #system_warranty_start_date="ngModel">
+                </div>
+              </div>
+              <div class='col-md-6'>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">System Warranty End Date</label>
+                  <input type="date" class="form-control" name="system_warranty_end_date" placeholder="mm/dd/yyyy"
+                    autocomplete="off" [(ngModel)]="model.system_warranty_end_date" #system_warranty_end_date="ngModel">
+                </div>
+              </div>
+              <div class='col-md-6'>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">System Purchase By</label>
+                  <input type="text" class="form-control" name="system_purchase_by" placeholder="Name"
+                    autocomplete="off" [(ngModel)]="model.system_purchase_by" #system_purchase_by="ngModel">
+                </div>
+              </div>
+              <div class='col-md-6'>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Any Other Details</label>
+                  <input type="text" class="form-control" name="any_other_details"
+                    placeholder="For e.g. Any other details related to system hardware or any other equipment"
+                    autocomplete="off" [(ngModel)]="model.any_other_details" #any_other_details="ngModel">
+                </div>
+              </div>
+
+            </div>
+
+            <!-- HARDWARE DETAILS ENDED-->
+
+            <div class='col-md-12'>
+              <div class='row'>
+                <div class='col-md-4'></div>
+                <div class='col-md-4'>
+                  <button type="submit" class="btn btn-block btn-primary">Save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

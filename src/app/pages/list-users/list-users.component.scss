@@ -1,0 +1,16 @@
+.btn-inside-devex-table {
+  position: absolute;
+  top: 15px;
+  z-index: 1;
+}
+
+.btn-inside-devex-table:before {
+  content: 'Add New User';
+}
+
+@media (max-width: 768px) {
+
+  .btn-inside-devex-table:before {
+    content: 'Add';
+  }
+}

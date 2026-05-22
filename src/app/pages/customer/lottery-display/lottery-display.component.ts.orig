@@ -1,0 +1,166 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { SocketService } from 'src/app/socket.service';
+import { ApiService } from '../../api.service';
+import { Socket } from 'ngx-socket-io';
+
+@Component({
+  selector: 'app-lottery-display',
+  templateUrl: './lottery-display.component.html',
+  styleUrls: ['./lottery-display.component.scss']
+})
+export class LotteryDisplayComponent implements OnInit {
+
+  lotteries: any = [];
+  boxLimit: any = Array(70).fill(0).map((x, i) => i);
+  public isLoading = false;
+  boxCount = 5;
+  model: any = { lotteryNumber: '', is_new: '' }
+  settings: any = {};
+  disabled = true;
+  currentUser: any;
+  isAdminScreen = true;
+  num: any;
+
+  constructor(private ngxService: NgxUiLoaderService,
+    private service: ApiService, private socketService: SocketService,
+    private router: Router, private socket: Socket,
+<<<<<<< HEAD
+    private actRoute: ActivatedRoute) {
+    this.socket.on("Client2GetLotteries", (res: any) => {
+=======
+    private actRoute: ActivatedRoute) { }
+
+  ngOnInit(): void {
+    let userObj = localStorage.getItem('currentUser');
+    this.currentUser = userObj != null ? JSON.parse(userObj) : {};
+    this.service.addCollpaseOnPageMove();
+    this.isAdminScreen = this.router.url.includes("lottery") ? true : false;
+    this.boxLimit = [];
+    let store_id = this.actRoute.snapshot.params['id'];
+    if (store_id) {
+      this.currentUser.store_id = store_id.substring(store_id.indexOf('q') + 1, store_id.indexOf('p'))
+      console.log(this.currentUser.store_id);
+    }
+    this.socket.on("ClientGetStoreId", (res: any) => {
+      debugger;
+      this.GetLotteries();
+    });
+    this.ngxService.start();
+    this.isLoading = true;
+    this.GetLotteries();
+    this.socket.on("ClientGetLotteries", (res: any) => {
+>>>>>>> 8dc9618dde2bcaab9383e2649d6d79adef2754e7
+      this.ngxService.stop();
+      if (res.IsSuccess) {
+        this.lotteries = [...res.Data.data];
+        this.num = parseInt(res.Data.storeData.box_limit);
+        this.boxLimit = Array(this.num).fill(0).map((x, i) => { return { num: i + 1, isModified: false } });
+        if (res.Data.data2 && res.Data.data2.length) {
+          this.boxLimit.map((y: any) => {
+            let i = res.Data.data2.findIndex((x: any) => x.box_num == y.num);
+            if (i != -1) {
+              y.isMapped = false;
+              if (res.Data.data2[i].game_number) {
+                y.isMapped = true;
+              }
+              y.is_new = res.Data.data2[i].is_new;
+              y.is_big_lottery = res.Data.data2[i].is_big_lottery;
+              y.gameNumber = res.Data.data2[i].game_number;
+            }
+          })
+          this.boxLimit.map((y: any) => {
+            let i2 = this.lotteries.findIndex((x: any) => x.game_number == y.gameNumber);
+            if (i2 != -1) {
+              y.display_price = this.lotteries[i2].display_price;
+              y.img_url = this.lotteries[i2].img_url;
+            }
+          })
+        }
+        this.isLoading = false;
+      } else {
+        console.log(res.Message);
+      }
+    });
+  }
+
+  ngOnInit(): void {
+    let userObj = localStorage.getItem('currentUser');
+    this.currentUser = userObj != null ? JSON.parse(userObj) : {};
+    this.service.addCollpaseOnPageMove();
+    this.isAdminScreen = this.router.url.includes("lottery") ? true : false;
+    this.boxLimit = [];
+    let store_id = this.actRoute.snapshot.params['id'];
+    console.log('lottery display page check id')
+    if (store_id) {
+      this.currentUser.store_id = store_id.substring(store_id.indexOf('q') + 1, store_id.indexOf('p'))
+      console.log(this.currentUser.store_id);
+    }
+    this.ngxService.start();
+    this.isLoading = true;
+    this.GetLotteries();
+    this.GetSettings()
+    // setInterval(() => {
+    //   this.GetLotteries();
+    // }, 1500)
+  }
+
+  async GetLotteries() {
+    try {
+      this.ngxService.start();
+      this.isLoading = true;
+      this.socket.emit('GetStoreLotteriesMapping', this.currentUser.store_id);
+    } catch (e) {
+      this.ngxService.stop();
+    }
+  }
+
+  Edit(box: any, is_new: any) {
+    this.disabled = false;
+    box.isModified = true;
+    if (is_new) {
+      box.is_new = true;
+    }
+  }
+
+  async Update() {
+    try {
+      this.disabled = true;
+      let updateArray = this.boxLimit.filter((x: any) => x.isModified == true);
+      this.ngxService.start();
+      this.isLoading = true;
+      updateArray[0].store_id = this.currentUser.store_id;
+      let res: any = this.socket.emit("AddUpdateStoreLottery", updateArray);
+      this.isLoading = false;
+      this.ngxService.stop();
+      if (res.IsSuccess) {
+        this.GetLotteries()
+        this.isLoading = false;
+      } else {
+        console.log(res.Message);
+      }
+    } catch (e) {
+      this.ngxService.stop();
+    }
+  }
+<<<<<<< HEAD
+
+  async GetSettings() {
+    try {
+      this.ngxService.start();
+      this.isLoading = true;
+      let res: any = await this.service.GetLotteryDisplaySettings({ store_id: this.currentUser.store_id });
+      if (res.IsSuccess) {
+        this.settings = res.Data;
+      }
+      this.ngxService.stop();
+      this.isLoading = false;
+    } catch (e) {
+      this.ngxService.stop();
+      this.isLoading = false;
+    }
+  }
+=======
+>>>>>>> 8dc9618dde2bcaab9383e2649d6d79adef2754e7
+}

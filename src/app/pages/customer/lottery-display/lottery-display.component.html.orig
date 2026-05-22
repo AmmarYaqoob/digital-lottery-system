@@ -1,0 +1,61 @@
+<ngx-ui-loader></ngx-ui-loader>
+<section class="content">
+  <div class="container-fluid">
+<<<<<<< HEAD
+    <div class='lottery-display' [style.background]='settings.background_screen'
+      [style.padding]="num == 16 ? '16px 20px 16px 50px' : num == 28 ? '28px 12px' : num == 32 ? '10px 0px 21px 3px' : num == 36 ? '0px 40px 0px 40px' : '0px'">
+=======
+
+    <div class='lottery-display'
+      [style.padding]="num == 16 ? '0px' : num == 32 ? '10px 0px 21px 3px' : num == 36 ? '0px 40px 0px 40px' : num == 50 ? '0px 0px' : '0px'">
+>>>>>>> 8dc9618dde2bcaab9383e2649d6d79adef2754e7
+      <div class='lb'>
+        <div *ngIf="boxLimit.length <= 0">
+          No Tikets found
+        </div>
+        <div *ngIf="boxLimit.length > 0">
+          <div class='md-1'
+            [ngStyle]="{'width': num == 11 ? '25%' : num == 12 ? '25%' : num == 18 ? '16.66%' : num == 16 ? '25%' : num == 24 ? '16%' : num == 28 ? '14.28%' : num == 32 ? '11.9%' : num == 36 ? '16.6%' : num == 40 ? '12.5%' : num == 44 ? '11.1%' : num == 45 ? '11%' : num == 48 ? '12.5%' : num == 50 ? '10%' : num == 56 ? '10%' : num == 60 ? '10%' : num == 66 ? '9.09%' : num == 77 ? '9.09%' : num == 70 ? '8.33%' : num == 80 ? '7.69%' : num == 88 ? '7.69%' : num == 90 ? '7.69%' : '8.33%'}"
+            [style.margin]="num == 24 ? '0.3%' : num == 32 ? '0.27%' : num == 45 ? '0.05%' : '0px'"
+            *ngFor="let box of boxLimit; let i = index">
+            <div class='lottery-boxes'>
+              <div class='ticket'
+<<<<<<< HEAD
+                [ngStyle]="{'height': num == 12 ? '24.8vh' : num == 16 ? '23.7vh' : num == 24 ? '23.7vh' : num == 28 ? '19vh' : num == 32 ? '23vh' : num == 36 ? '16.4vh' : num == 40 ? '19.8vh' : num == 44 ? '19.7vh' : num == 45 ? '19.5vh' : num == 48 ? '16.4vh' : num == 48 ? '24.7vh' : num == 60 ? '16.5vh' : num == 77 ? '14vh' : num == 72 ? '16.5vh' : ''}">
+                <div class='new' *ngIf='box?.is_new'>New</div>
+                <label class='indexes' [ngStyle]="{'font-size': settings.fontandsize_boxnumber}" [style.background]='settings.background_boxnumber' [style.width]="settings.fontandsize_boxnumber == '12px' ? '24px': settings.fontandsize_boxnumber == '16px' ? '26px': settings.fontandsize_boxnumber == '16px' ? '28px': settings.fontandsize_boxnumber == '18px' ? '30px': '24px'" [style.height]="settings.fontandsize_boxnumber == '12px' ? '24px': settings.fontandsize_boxnumber == '16px' ? '26px': settings.fontandsize_boxnumber == '16px' ? '28px': settings.fontandsize_boxnumber == '18px' ? '30px': '24px'">{{i+1}}</label>
+                <div class="bar-wrapper" *ngIf='box?.is_big_lottery'>
+                  <div class="bar">
+                    BIG TICKET
+=======
+                [ngStyle]="{'height': num == 11 ? '33vh' : num == 12 ? '33vh' : num == 18 ? '32.9vh' : num == 16 ? '24.7vh' : num == 24 ? '23.7vh' : num == 28 ? '24.7vh' : num == 32 ? '23vh' : num == 36 ? '16.4vh' : num == 40 ? '19.8vh' : num == 44 ? '19.7vh' : num == 45 ? '19.5vh' : num == 48 ? '16.4vh' : num == 48 ? '24.7vh' : num == 50 ? '19.7vh' : num == 56 ? '16.5vh' : num == 60 ? '16.5vh' :  num == 66 ? '16.5vh' : num == 77 ? '14vh' : num == 70 ? '16.5vh' : num == 80 ? '14vh' : num == 88 ? '14vh' : num == 90 ? '14vh' : ''}">
+                <div class='new'>New</div>
+                <label class='indexes'>{{i+1}}</label>
+                <!-- <div class="bar-wrapper">
+                  <div class="bar">
+                    BIG  TICKET
+>>>>>>> 8dc9618dde2bcaab9383e2649d6d79adef2754e7
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+<<<<<<< HEAD
+                </div>
+=======
+                </div> -->
+>>>>>>> 8dc9618dde2bcaab9383e2649d6d79adef2754e7
+                <div class=' ribbon'>
+                  <span *ngIf='box.isMapped' [ngStyle]="{'font-size': settings.font_pricetag}" [style.background]='settings.background_pricetag'>${{box?.display_price}}</span>
+                  <span *ngIf='!box.isMapped' [ngStyle]="{'font-size': settings.font_pricetag}" [style.background]='settings.background_pricetag'>$0</span>
+                  <img *ngIf='box.isMapped' [src]='box?.img_url'>
+                  <img *ngIf='!box.isMapped' src='../../assets/img/default.jpg'>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

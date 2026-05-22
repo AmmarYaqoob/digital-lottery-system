@@ -1,0 +1,73 @@
+<ngx-ui-loader></ngx-ui-loader>
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">{{settingId ? 'Edit New Css' : 'Add New Css' }}</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/setting_master">Css Settings</a></li>
+          <li class="breadcrumb-item active">{{settingId ? 'Edit New Css' : 'Add New Css' }}</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="content">
+  <div class="container-fluid">
+    <div class="card card-primary">
+      <form name="form" (ngSubmit)="Submit()" #f="ngForm">
+        <div class="card-body">
+          <div class='row'>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Setting Name</label>
+                <input type="text" class="form-control" name="settingName" placeholder="settingName" autocomplete="off"
+                  [(ngModel)]="model.settingName" #settingName="ngModel" required>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Total Boxes</label>
+                <input type="text" class="form-control" name="totalBoxes" placeholder="totalBoxes" autocomplete="off"
+                  [(ngModel)]="model.totalBoxes" #totalBoxes="ngModel" required>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Screen Orientation</label>
+                <select class="form-select" name="orientationType" placeholder="Orientation Type" autocomplete="off"
+                  [(ngModel)]="model.orientationType" #orientationType="ngModel" required>
+                  <option *ngFor='let type of types' [value]='type.id'>{{type.name}}</option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Display Only Css</label>
+                <textarea class="form-control" name="displayOnlyCss" placeholder="displayOnlyCss" autocomplete="off"
+                  [(ngModel)]="model.displayOnlyCss" #displayOnlyCss="ngModel" required></textarea>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Lottery Css</label>
+                <textarea class="form-control" name="lotteryCss" placeholder="lotteryCss" autocomplete="off"
+                  [(ngModel)]="model.lotteryCss" #lotteryCss="ngModel" required></textarea>
+              </div>
+            </div>
+            <div class='col-md-12'>
+              <div class='row'>
+                <div class='col-md-4'></div>
+                <div class='col-md-4'>
+                  <button type="submit" class="btn btn-block btn-primary">Save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

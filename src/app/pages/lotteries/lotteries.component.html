@@ -1,0 +1,50 @@
+<ngx-ui-loader></ngx-ui-loader>
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">Lotteries</h1>
+      </div>
+      <!-- <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active">Lotteries</li>
+        </ol>
+      </div> -->
+    </div>
+  </div>
+</div>
+<section class="content">
+  <div class="container-fluid">
+    <div class='card'>
+      <div class='card-body table-striped'>
+        <button routerLink="/addlottery" class='btn btn-primary btn-inside-devex-table'>Add New Game</button>
+        <dx-data-grid [dataSource]="lotteries" keyExpr="id">
+          <dxo-paging [enabled]="true"></dxo-paging>
+          <dxo-editing [allowUpdating]="true" [allowDeleting]="true" [useIcons]="true"></dxo-editing>
+          <!-- <dxo-editing mode="row" [allowUpdating]="true" [allowDeleting]="true">
+          </dxo-editing> -->
+          <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true"></dxo-search-panel>
+          <dxi-column dataField="game_number" caption="Game No."></dxi-column>
+          <dxi-column dataField="state" caption="State"></dxi-column>
+          <dxi-column dataField="game_description" caption="Description"></dxi-column>
+          <dxi-column dataField="img_url" caption="Image" [width]="100" [allowFiltering]="false" [allowSorting]="false"
+            cellTemplate="cellTemplate"></dxi-column>
+          <dxi-column dataField="ticket_value" caption="Ticket Value"></dxi-column>
+          <dxi-column dataField="no_of_tickets" caption="No of Tickets"></dxi-column>
+          <dxi-column dataField="pack_value" caption="Pack Value"></dxi-column>
+          <dxi-column dataField="pack_cost" caption="Pack Cost"></dxi-column>
+          <dxi-column dataField="upc_code" caption="UPC Cost"></dxi-column>
+          <dxi-column dataField="display_price" caption="Display Price"></dxi-column>
+          <dxi-column type="buttons" [width]="110" caption="Action">
+            <dxi-button name="edit" [onClick]="clicked"></dxi-button>
+            <dxi-button name="delete" [onClick]="clicked"></dxi-button>
+          </dxi-column>
+          <div *dxTemplate="let data of 'cellTemplate'">
+            <img [src]="data.value" />
+          </div>
+        </dx-data-grid>
+      </div>
+    </div>
+  </div>
+</section>

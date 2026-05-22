@@ -1,0 +1,44 @@
+<ngx-ui-loader></ngx-ui-loader>
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">Users</h1>
+      </div>
+      <!-- <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active">Stores</li>
+        </ol>
+      </div> -->
+    </div>
+  </div>
+</div>
+<section class="content">
+  <div class="container-fluid">
+    <div class='card'>
+      <div class='card-body table-striped'>
+        <button routerLink="/adduser" class='btn btn-primary btn-inside-devex-table'></button>
+        <dx-data-grid [dataSource]="employees" keyExpr="store_id">
+          <dxo-paging [enabled]="true"></dxo-paging>
+          <dxo-editing [allowUpdating]="true" [allowDeleting]="true" [useIcons]="true"></dxo-editing>
+          <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true"></dxo-search-panel>
+
+
+          <dxi-column dataField="first_name" [minWidth]="100"></dxi-column>
+          <dxi-column dataField="address" [minWidth]="100"></dxi-column>
+          <dxi-column dataField="email" [minWidth]="100"></dxi-column>
+          <dxi-column dataField="password" [minWidth]="100"></dxi-column>
+          <dxi-column dataField="created_dt" [minWidth]="100"></dxi-column>
+          <dxi-column dataField="status" [minWidth]="100"></dxi-column>
+          <dxi-column dataField="user_type_text" [minWidth]="100"></dxi-column>
+          <dxi-column type="buttons" [minWidth]="100">
+            <!-- <dxi-button name="eye" hint="Clone" icon="info" [onClick]="clicked"></dxi-button> -->
+            <dxi-button name="edit" [onClick]="clicked"></dxi-button>
+            <dxi-button name="delete" [onClick]="clicked"></dxi-button>
+          </dxi-column>
+        </dx-data-grid>
+      </div>
+    </div>
+  </div>
+</section>

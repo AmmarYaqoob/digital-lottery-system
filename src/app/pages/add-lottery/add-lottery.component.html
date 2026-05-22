@@ -1,0 +1,134 @@
+<ngx-ui-loader></ngx-ui-loader>
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">{{lotteryId ? 'Edit Game' : 'Add New Game' }}</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/lotteries">Lotteries</a></li>
+          <li class="breadcrumb-item active">{{lotteryId ? 'Edit Game' : 'Add New Game' }}</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="content">
+  <div class="container-fluid">
+    <div class="card card-primary">
+      <form name="form" (ngSubmit)="Submit(f)" #f="ngForm">
+        <div class="card-body">
+          <div class='row'>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Vendor <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="vendor" placeholder="provide vendor name.."
+                  autocomplete="off" [(ngModel)]="model.vendor" #vendor="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && vendor.invalid }" required />
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Game No <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="game_number" placeholder="provide game number.."
+                  autocomplete="off" [(ngModel)]="model.game_number" #game_number="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && game_number.invalid }" required />
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Game Description <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="game_description" placeholder="provide game description.."
+                  autocomplete="off" [(ngModel)]="model.game_description" #game_description="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && game_description.invalid }" required>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Ticket Value <span class="text-danger">*</span></label>
+                <input class="form-control" name="ticket_value" placeholder="provide ticket value.." autocomplete="off"
+                  [(ngModel)]="model.ticket_value" #ticket_value="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && ticket_value.invalid }" required />
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">No Of Tickets <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="no_of_tickets" placeholder="no of tickets.."
+                  autocomplete="off" [(ngModel)]="model.no_of_tickets" #no_of_tickets="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && ticket_value.invalid }" required>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Pack Value <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="pack_value" placeholder="pack value..." autocomplete="off"
+                  [(ngModel)]="model.pack_value" #pack_value="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && pack_value.invalid }">
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Pack Cost <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="pack_cost" placeholder="pack cost..." autocomplete="off"
+                  [(ngModel)]="model.pack_cost" #pack_cost="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && pack_cost.invalid }">
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">UPC Code <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="upc_code" placeholder="upc code..." autocomplete="off"
+                  [(ngModel)]="model.upc_code" #upc_code="ngModel"
+                  [ngClass]="{ 'textbox-danger': f.submitted && upc_code.invalid }">
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">State <span class="text-danger">*</span></label>
+                <select class="form-select" name="state" autocomplete="off" [(ngModel)]="model.state"
+                  #state="ngModel" [ngClass]="{ 'textbox-danger': f.submitted && state.invalid }" required>
+                  <option *ngFor='let o of stateList' [value]='o.value'>{{o.name}}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Upload <span class="text-danger">*</span></label>
+                <input type="file" (change)="selectFile($event)" class="form-control" name="img_url"
+                  placeholder="img_url" autocomplete="off" [(ngModel)]="model.img_url" #img_url>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Display Price</label>
+                <input type="text" class="form-control" name="display_price" placeholder="dsplay price.."
+                  autocomplete="off" [(ngModel)]="model.display_price" #display_price="ngModel">
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group">
+                <label for="exampleInputEmail1">Is it a big lottery?</label>
+                <select class="form-select" name="is_big_lottery" autocomplete="off" [(ngModel)]="model.is_big_lottery"
+                  #is_big_lottery="ngModel">
+                  <option *ngFor='let o of isbiglotterydropdown' [value]='o.value'>{{o.text}}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class='col-md-12'>
+              <div class='row'>
+                <div class='col-md-4'></div>
+                <div class='col-md-4'>
+                  <button type="submit" class="btn btn-block btn-primary">Save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

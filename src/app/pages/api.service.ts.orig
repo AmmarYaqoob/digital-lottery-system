@@ -1,0 +1,129 @@
+import { HttpClient, HttpEvent, HttpRequest } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+import { firstValueFrom, Observable } from 'rxjs';
+// import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ApiService {
+<<<<<<< HEAD
+  // url: string = "http://159.223.170.199:80";//environment.server;
+  url: string = environment.server;
+=======
+  // url: string = "http://159.223.170.199:80";//production.server;
+  url: string = "http://161.35.255.220";//local.server;
+
+>>>>>>> 70ebcac53284324231558b5ce58459d112a4a8fc
+
+  constructor(private http: HttpClient) { }
+
+  login(obj: any) {
+    return this.http.post(`${this.url}/api/Login`, obj).toPromise();
+  }
+  getCountries() {
+    return this.http.get(`${this.url}/api/GetCountries`).toPromise();
+  }
+  getZipcodes_w_c_s_c() {
+    return this.http.get(`${this.url}/api/GetZipcodes_w_c_s_c`).toPromise();
+  }
+
+  getStore(id: any) {
+    return this.http.get(`${this.url}/api/Stores/FindOne?store_id=${id}`).toPromise();
+  }
+
+  getStores(id: any) {
+    return this.http.get(`${this.url}/api/Stores/Get?admin_id=${id}`).toPromise();
+  }
+
+  addStore(obj: any) {
+    return this.http.post(`${this.url}/api/Stores/Add`, obj).toPromise();
+  }
+
+  updateStore(obj: any) {
+    return this.http.post(`${this.url}/api/Stores/Update`, obj).toPromise();
+  }
+
+  deleteStore(id: any) {
+    return this.http.get(`${this.url}/api/Store/Remove?store_id=${id}`).toPromise();
+
+  }
+
+  //css settings
+
+  getAllCSS(from: any) {
+    return firstValueFrom(this.http.get(`${this.url}/api/CssMaster/Get?FromStorePage=${from}`));
+  }
+
+  getCss(id: any) {
+    return firstValueFrom(this.http.get(`${this.url}/api/CssMaster/FindOne?id=${id}`));
+  }
+
+  addCSS(obj: any) {
+    return firstValueFrom(this.http.post(`${this.url}/api/CssMaster/Add`, obj));
+  }
+
+  updateCSS(obj: any) {
+    return firstValueFrom(this.http.post(`${this.url}/api/CssMaster/Edit`, obj));
+  }
+
+  deleteCSS(id: any) {
+    return firstValueFrom(this.http.get(`${this.url}/api/CssMaster/Remove?id=${id}`));
+
+  }
+
+
+  //Lottery
+
+  getAllLotteries() {
+    return firstValueFrom(this.http.get(`${this.url}/api/Lottery/Get`));
+  }
+
+  getLottery(id: any) {
+    return firstValueFrom(this.http.get(`${this.url}/api/Lottery/FindOne?id=${id}`));
+  }
+
+  addLottery(obj: any) {
+    return firstValueFrom(this.http.post(`${this.url}/api/Lottery/Add`, obj));
+  }
+
+  updateLottery(obj: any) {
+    return firstValueFrom(this.http.post(`${this.url}/api/Lottery/Edit`, obj));
+  }
+
+  deleteLottery(id: any) {
+    return firstValueFrom(this.http.get(`${this.url}/api/Lottery/Remove?id=${id}`));
+
+  }
+
+  async uploadLotteryImage(file: File, lotteryId: any) {
+    const formData: FormData = new FormData();
+    formData.append('file', file);
+    formData.append('lotteryId', lotteryId);
+    return firstValueFrom(this.http.post(`${this.url}/api/Lottery/uploadLotteryImage`, formData));
+  }
+  // async getLotteryImage(filename: any) {
+  //   return firstValueFrom(this.http.get(`${this.url}/api/Lottery/getLotteryImage?filename=${filename}`));
+  // }
+
+  // }
+  // export class UploadFilesService {
+
+  //   // url: string = "http://159.223.170.199:80";//production.server;
+  //   url: string = "http://161.35.255.220";//local.server;
+  //   constructor(private http: HttpClient) { }
+  //   uploadLotteryImage(file: File): Observable<HttpEvent<any>> {
+  //     const formData: FormData = new FormData();
+  //     formData.append('file', file);
+  //     const req = new HttpRequest('POST', `${this.url}/api/Lottery/uploadLotteryImage`, formData, {
+  //       reportProgress: true,
+  //       responseType: 'json'
+  //     });
+  //     return this.http.request(req);
+  //   }
+  //   getLotteryImages(): Observable<any> {
+  //     return this.http.get(`${this.url}/api/Lottery/getLotteryImages`);
+  //   }
+  // }
+}

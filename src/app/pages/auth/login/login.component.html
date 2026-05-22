@@ -1,0 +1,33 @@
+<ngx-ui-loader></ngx-ui-loader>
+<section class="content top-padding">
+  <div class="container-fluid">
+    <!-- <h1 class='text-center'><img src="https://alexharkness.com/wp-content/uploads/2020/06/logo-2.png" class="logo"></h1> -->
+    <h1 class='text-center'><img src="../../../../assets/img/newlogo.png" class="logo"></h1>
+    <div class='login_form'>
+      <div class="card card-primary">
+        <form name="form" (ngSubmit)="submit()" #f="ngForm">
+          <div class="card-body">
+            <div class="form-group">
+              <label for="exampleInputEmail1">User Name</label>
+              <input type="email" class="form-control" name="email" placeholder="User Name" autocomplete="off"
+                [(ngModel)]="model.email" #email="ngModel" email="true" required>
+            </div>
+            <div class="form-group">
+              <label for="exampleInputPassword1">Password</label>
+              <input type="password" class="form-control" minlength="4" type="password" name="password"
+                placeholder="Password" autocomplete="off" [(ngModel)]="model.password" #password="ngModel" required>
+            </div>
+            <p *ngIf='showError' class='text-danger'>{{errorText}}</p>
+          </div>
+          <div class="card-footer d-grid">
+            <button type="submit" class="btn btn-block btn-primary" [disabled]='isLoading'>Login</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <a href="https://apexdls.com/display-support" target="_blank" class="d-block text-center support_hub_link"
+          style="padding-top: 10px; padding-bottom: 10px;">Need Help?</a>
+      </div>
+    </div>
+  </div>
+</section>

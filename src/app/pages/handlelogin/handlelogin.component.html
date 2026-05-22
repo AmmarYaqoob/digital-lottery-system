@@ -1,0 +1,15 @@
+<section class="content">
+  <div class="card card-primary login_form">
+    <form name="form" (ngSubmit)="submit()" #f="ngForm">
+      <div class="card-body">
+        <div class="form-group">
+          <input type="text" class="form-control" name="email" placeholder="User Name" autocomplete="off"
+            [(ngModel)]="model.text">
+        </div>
+      </div>
+      <div class="card-footer d-grid">
+        <button type="submit" class="btn btn-block btn-primary">Test</button>
+      </div>
+    </form>
+  </div>
+</section>
